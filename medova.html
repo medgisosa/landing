@@ -520,7 +520,7 @@ function Problema(){
           </p>
           <h2 style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,
             textTransform:'uppercase',lineHeight:0.93,fontSize:'clamp(2rem,3.5vw,3rem)'}}>
-            Los prestadores pequeños merecen{' '}
+            Las IPS merecen{' '}
             <span style={{background:T.grad,WebkitBackgroundClip:'text',
               WebkitTextFillColor:'transparent',backgroundClip:'text'}}>mejores herramientas</span>
           </h2>
@@ -653,14 +653,11 @@ function Funcionalidades(){
 /* ── Para quién ──────────────────────────────────────────── */
 function ParaQuien(){
   const profiles=[
-    {icon:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4CC9F0" strokeWidth="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
-      t:'Médico independiente',p:'Practica en tu consultorio propio o en clínica. Necesitas una herramienta ágil que no te dé más carga administrativa, sino que te la quite.',
-      bullets:['Sin pago de implementación','Acceso desde cualquier dispositivo','Soporte por WhatsApp']},
     {icon:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4CC9F0" strokeWidth="1.6"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
-      t:'Consultorio médico',p:'Manejas un equipo de 1 a 5 personas. Necesitas centralizar la información, coordinar la agenda y generar reportes sin contratar un equipo de sistemas.',
-      bullets:['Multi-usuario con roles','Consolidado de facturación','Reportes de productividad']},
+      t:'Consultorio o profesional independiente',p:'Atiendes en tu consultorio propio o en clínica, solo o con un equipo pequeño. Necesitas una herramienta ágil que centralice la información, coordine la agenda y te quite carga administrativa, sin contratar un equipo de sistemas.',
+      bullets:['Sin pago de implementación','Acceso desde cualquier dispositivo','Multi-usuario con roles','Soporte por WhatsApp']},
     {icon:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4CC9F0" strokeWidth="1.6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>,
-      t:'IPS pequeña',p:'Tienes varios profesionales y especialidades. Necesitas trazabilidad, cumplimiento normativo con RIPS y una historia clínica unificada por paciente.',
+      t:'IPS',p:'Tienes varios profesionales y especialidades. Necesitas trazabilidad, cumplimiento normativo con RIPS y una historia clínica unificada por paciente.',
       bullets:['Multi-sede y multi-especialidad','Generación de RIPS automática','Historial clínico unificado']},
   ]
   return (
@@ -679,7 +676,7 @@ function ParaQuien(){
               WebkitTextFillColor:'transparent',backgroundClip:'text'}}>prestador colombiano</span>
           </h2>
         </Reveal>
-        <div className="who-g" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24}}>
+        <div className="who-g" style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:24}}>
           {profiles.map((p,i)=>(
             <Reveal key={p.t} delay={i*0.12}>
               <div style={{background:T.bgSurface,border:`1px solid ${T.accentBorder}`,
@@ -740,7 +737,7 @@ function Demo(){
               </h2>
               <p style={{fontSize:'1rem',color:T.textSecondary,maxWidth:520,
                 margin:'0 auto 2.5rem',lineHeight:1.78,fontFamily:"'DM Sans',sans-serif"}}>
-                Estamos en fase de acceso anticipado y buscamos consultorios e IPS pequeñas
+                Estamos en fase de acceso anticipado y buscamos consultorios, profesionales independientes e IPS
                 que quieran ser los primeros en usar MEDOVA.
               </p>
               <div style={{display:'flex',gap:12,justifyContent:'center',flexWrap:'wrap'}}>
