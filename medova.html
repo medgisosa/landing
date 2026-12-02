@@ -399,8 +399,6 @@ function Navbar(){
 
 /* ── Hero ────────────────────────────────────────────────── */
 function Hero(){
-  const [ref,vis]=useReveal()
-  const c1=useCounter(200,1800,vis), c2=useCounter(98,1600,vis), c3=useCounter(4,1000,vis)
   return (
     <section style={{minHeight:'100vh',display:'flex',alignItems:'center',
       padding:'100px 5vw 60px',position:'relative',overflow:'hidden',background:T.bgDeep}}>
@@ -429,7 +427,7 @@ function Hero(){
               padding:'5px 14px',borderRadius:99}}>
               <span style={{width:5,height:5,background:T.green,borderRadius:'50%',
                 animation:'pulse-dot 2s ease infinite',flexShrink:0}}/>
-              GISOSA Health Tech · MVP disponible
+              GISOSA Health Tech
             </div>
           </Reveal>
 
@@ -480,19 +478,6 @@ function Hero(){
             </a>
           </Reveal>
 
-          {/* Stats */}
-          <div ref={ref} style={{display:'flex',gap:'2rem',paddingTop:'1.8rem',
-            borderTop:`1px solid ${T.accentBorder}`,flexWrap:'wrap'}}>
-            {[{n:`+${c1}`,l:'Consultas gestionadas'},{n:`${c2}%`,l:'Satisfacción en piloto'},{n:c3,l:'Módulos integrados'}].map(s=>(
-              <div key={s.l}>
-                <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:900,
-                  fontSize:'2.4rem',lineHeight:1,background:T.grad,
-                  WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>{s.n}</div>
-                <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.58rem',
-                  color:T.textMuted,textTransform:'uppercase',letterSpacing:'0.1em',marginTop:3}}>{s.l}</div>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* App mockup */}
@@ -746,13 +731,6 @@ function Demo(){
               background:'radial-gradient(circle,rgba(76,201,240,0.07) 0%,transparent 70%)',
               pointerEvents:'none'}}/>
             <div style={{position:'relative',zIndex:1}}>
-              <p style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.68rem',
-                color:T.green,letterSpacing:'0.15em',textTransform:'uppercase',marginBottom:'1rem',
-                display:'flex',alignItems:'center',justifyContent:'center',gap:8}}>
-                <span style={{width:6,height:6,background:T.green,borderRadius:'50%',
-                  animation:'pulse-dot 2s ease infinite'}}/>
-                MVP disponible — Acceso anticipado gratuito
-              </p>
               <h2 style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:900,
                 textTransform:'uppercase',lineHeight:0.93,
                 fontSize:'clamp(2.4rem,4.5vw,4rem)',marginBottom:'1.2rem'}}>
@@ -763,7 +741,7 @@ function Demo(){
               <p style={{fontSize:'1rem',color:T.textSecondary,maxWidth:520,
                 margin:'0 auto 2.5rem',lineHeight:1.78,fontFamily:"'DM Sans',sans-serif"}}>
                 Estamos en fase de acceso anticipado y buscamos consultorios e IPS pequeñas
-                que quieran ser los primeros en usar MEDOVA — sin costo.
+                que quieran ser los primeros en usar MEDOVA.
               </p>
               <div style={{display:'flex',gap:12,justifyContent:'center',flexWrap:'wrap'}}>
                 <a href="https://wa.me/573117483695?text=Hola,%20me%20interesa%20conocer%20MEDOVA" target="_blank" rel="noopener"
@@ -792,7 +770,7 @@ function Demo(){
               </div>
               <p style={{marginTop:'1.5rem',fontFamily:"'JetBrains Mono',monospace",
                 fontSize:'0.62rem',color:T.textMuted,letterSpacing:'0.1em'}}>
-                Sin tarjeta de crédito · Sin contrato · Soporte incluido
+                Sin tarjeta de crédito · Soporte incluido
               </p>
             </div>
           </div>
