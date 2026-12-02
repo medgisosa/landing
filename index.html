@@ -372,11 +372,11 @@ function HeroMonogram() {
 function HeroStats() {
   const theme = useTheme()
   const [ref, vis] = useReveal()
-  const c1 = useCounter(25,1800,vis), c2 = useCounter(4,1200,vis)
+  const c1 = useCounter(40,1800,vis), c2 = useCounter(4,1200,vis)
   return (
     <div ref={ref} style={{display:'flex',gap:'2.5rem',paddingTop:'1.8rem',
       borderTop:`1px solid ${theme.accentBorder}`,flexWrap:'wrap'}}>
-      {[{n:`+${c1}`,l:'Clientes activos'},{n:c2,l:'Canales de servicio'},{n:'100%',l:'Sector salud'}].map(s=>(
+      {[{n:`+${c1}`,l:'Clientes atendidos'},{n:c2,l:'Servicios'},{n:'100%',l:'Sector salud'}].map(s=>(
         <div key={s.l}>
           <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:900,
             fontSize:'2.6rem',lineHeight:1,background:theme.grad,
@@ -558,16 +558,16 @@ const CANALES = [
     product:'medova',
     icon:c=><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M20 9h3M1 15h3M20 15h3"/></svg>},
   {n:'02',short:'Contable',title:'Contable, Financiero y Cuentas Médicas',
-    desc:'Sostenimiento del sistema contable, auditoría de cuentas médicas y facturación de servicios de salud. Contadores y auditores especializados en el sector.',
-    tags:['Auditoría','Facturación','Glosas','Revisoría Fiscal','Nómina'],
+    desc:'Implementación y sostenimiento del sistema contable, auditoría de cuentas médicas y facturación de servicios de salud. Contadores y auditores especializados en el sector.',
+    tags:['Auditoría','Facturación','Glosas','Nómina','Reportes DIAN','Causación contable','Informes financieros'],
     icon:c=><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 8h4M6 12h8"/></svg>},
-  {n:'03',short:'Sistemas',title:'Sistemas de Gestión',
-    desc:'Implementación y sostenimiento de sistemas de gestión obligatorios y voluntarios: SOGC, SST, SGA, ISO 9001 y acreditación en salud.',
-    tags:['Habilitación','PAMEC','ISO 9001','Acreditación','SST'],
+  {n:'03',short:'Sistemas',title:'Sistemas de gestión',
+    desc:'Implementación y sostenimiento de sistemas de gestión obligatorios y voluntarios: SOGC, SST e ISO 9001.',
+    tags:['Habilitación','PAMEC','ISO 9001','SST','Seguridad del paciente'],
     icon:c=><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>},
   {n:'04',short:'Proyectos',title:'Gestión de Proyectos',
-    desc:'Formulación, evaluación e implementación de proyectos y emprendimientos en el sector salud bajo metodologías PMI y MGA.',
-    tags:['PMI','MGA','Formulación','Viabilización'],
+    desc:'Creación, expansión y maduración de servicios de salud.',
+    tags:['Formulación','Viabilización'],
     icon:c=><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>},
 ]
 
@@ -596,7 +596,7 @@ function MedovaSpotlight({ compact=false }) {
           style={{display:'block',height:compact?44:60,width:'auto',maxWidth:'100%',marginBottom:'1.1rem'}}/>
         <p style={{fontSize:compact?'.9rem':'1rem',color:theme.textPrimary,lineHeight:1.7,
           fontFamily:"'DM Sans',sans-serif",maxWidth:460}}>
-          Software clínico para consultorios y prestadores independientes: agenda, historia
+          Software clínico para IPS, consultorios y prestadores independientes: agenda, historia
           clínica, facturación electrónica y RIPS en un solo lugar, con el cumplimiento
           normativo colombiano incorporado.
         </p>
@@ -778,14 +778,14 @@ function Servicios() {
           <div>
             <Reveal style={{marginBottom:'.8rem'}}>
               <p style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.7rem',
-                color:theme.accent,letterSpacing:'.18em',textTransform:'uppercase'}}>// 02 — Canales de servicio</p>
+                color:theme.accent,letterSpacing:'.18em',textTransform:'uppercase'}}>// 02 — Servicios</p>
             </Reveal>
             <Reveal delay={.1}>
               <h2 style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,
                 textTransform:'uppercase',lineHeight:.93,fontSize:'clamp(2.4rem,4vw,3.5rem)'}}>
                 Nuestros{' '}
                 <span style={{background:theme.grad,WebkitBackgroundClip:'text',
-                  WebkitTextFillColor:'transparent',backgroundClip:'text'}}>canales</span>
+                  WebkitTextFillColor:'transparent',backgroundClip:'text'}}>productos y servicios</span>
               </h2>
             </Reveal>
           </div>
@@ -811,7 +811,7 @@ const DIFFS=[
   {n:'03',t:'Equipo\nmultidisciplinar',p:'Contadores, auditores médicos, ingenieros y desarrolladores articulados para su institución.'},
   {n:'04',t:'Tecnología\npropia',p:'Desarrollamos software, apps y soluciones de IA específicas para los procesos de salud.'},
   {n:'05',t:'Red de\naliados',p:'Alianzas con universidades, grupos de investigación y empresas tecnológicas especializadas.'},
-  {n:'06',t:'Modelo\nprobado',p:'Más de 25 clientes activos avalan nuestro enfoque basado en resultados medibles y calidad.'},
+  {n:'06',t:'Modelo\nprobado',p:'Más de 40 clientes atendidos avalan nuestro enfoque basado en resultados medibles y calidad.'},
 ]
 
 function Diferenciadores() {
@@ -888,7 +888,7 @@ function ClienteChip({ name }) {
 function Clientes() {
   const theme = useTheme()
   const [ref,vis] = useReveal()
-  const count = useCounter(25,1800,vis)
+  const count = useCounter(40,1800,vis)
   return (
     <section ref={ref} id="clientes" style={{background:theme.bgDeep,padding:'100px 5vw',position:'relative',zIndex:1}}>
       <div style={{maxWidth:1200,margin:'0 auto'}}>
@@ -922,7 +922,7 @@ function Clientes() {
               +{count}
             </div>
             <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.63rem',
-              color:theme.textMuted,textTransform:'uppercase',letterSpacing:'.15em'}}>Clientes activos</div>
+              color:theme.textMuted,textTransform:'uppercase',letterSpacing:'.15em'}}>Clientes atendidos</div>
           </div>
         </div>
         <div style={{display:'flex',flexDirection:'column',gap:12,overflow:'hidden'}}>
