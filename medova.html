@@ -213,7 +213,7 @@ function MockAgendamiento(){
                 background:v?T.accentGlow:'rgba(255,255,255,0.02)',
                 border:`1px solid ${v?T.accentBorder:'rgba(255,255,255,0.04)'}`,
                 display:'flex',alignItems:'center',justifyContent:'center'}}>
-                {v&&<div style={{width:'70%',height:8,borderRadius:2,background:T.grad,opacity:0.7}}/>}
+                {v?<div style={{width:'70%',height:8,borderRadius:2,background:T.grad,opacity:0.7}}/>:null}
               </div>
             ))}
           </React.Fragment>
@@ -303,31 +303,55 @@ function MockFacturacion(){
   )
 }
 
-function MockRemision(){
+function MockPacientes(){
+  return (
+    <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.15)',
+      padding:'1.2rem',animation:'fadeIn .3s ease'}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'0.8rem'}}>
+        <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.accent,
+          letterSpacing:'0.12em',textTransform:'uppercase'}}>Pacientes</div>
+        <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.58rem',color:T.textMuted,
+          border:'1px solid rgba(255,255,255,0.08)',borderRadius:4,padding:'4px 10px'}}>Buscar por documento…</div>
+      </div>
+      {[{n:'Carlos Mendoza',d:'CC 1.088.245.310',e:'EPS · Contributivo'},
+        {n:'Ana Rodríguez',d:'CC 42.117.906',e:'Prepagada'},
+        {n:'Luis Pérez',d:'CC 10.135.442',e:'Particular'},
+        {n:'María García',d:'TI 1.004.556.871',e:'EPS · Subsidiado'},
+      ].map(r=>(
+        <div key={r.n} style={{display:'flex',justifyContent:'space-between',alignItems:'center',
+          padding:'8px 0',borderBottom:'1px solid rgba(255,255,255,0.04)'}}>
+          <div>
+            <div style={{fontSize:'0.75rem',color:T.textPrimary}}>{r.n}</div>
+            <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.textMuted,marginTop:2}}>{r.d}</div>
+          </div>
+          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.accent,
+            background:T.accentGlow,border:`1px solid ${T.accentBorder}`,borderRadius:4,padding:'3px 8px'}}>{r.e}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function MockContratos(){
   return (
     <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.15)',
       padding:'1.2rem',animation:'fadeIn .3s ease'}}>
       <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.accent,
-        letterSpacing:'0.12em',textTransform:'uppercase',marginBottom:'0.8rem'}}>Nueva remisión</div>
-      {[
-        {l:'Paciente',v:'Carlos Mendoza — PAC-00247'},
-        {l:'Especialidad destino',v:'Cardiología'},
-        {l:'Diagnóstico CIE-10',v:'I20 — Angina pectoris'},
-        {l:'Urgencia',v:'Prioritaria'},
-        {l:'Observaciones',v:'Dolor torácico recurrente, requiere evaluación...'},
-      ].map(f=>(
-        <div key={f.l} style={{marginBottom:7,paddingBottom:7,
-          borderBottom:'1px solid rgba(255,255,255,0.04)'}}>
-          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.55rem',
-            color:T.textMuted,letterSpacing:'0.08em',textTransform:'uppercase',marginBottom:2}}>{f.l}</div>
-          <div style={{fontSize:'0.72rem',color:T.textPrimary}}>{f.v}</div>
+        letterSpacing:'0.12em',textTransform:'uppercase',marginBottom:'0.8rem'}}>Contratos vigentes</div>
+      {[{p:'EPS régimen contributivo',t:'Evento · Tarifa SOAT −20%',v:'Vence 31 dic 2026'},
+        {p:'EPS régimen subsidiado',t:'Evento · Tarifa propia',v:'Vence 30 jun 2027'},
+        {p:'Medicina prepagada',t:'Póliza de salud',v:'Vence 31 mar 2027'},
+        {p:'Particular',t:'Tarifa del consultorio',v:'Sin vencimiento'},
+      ].map(r=>(
+        <div key={r.p} style={{display:'flex',justifyContent:'space-between',alignItems:'center',
+          padding:'8px 0',borderBottom:'1px solid rgba(255,255,255,0.04)'}}>
+          <div>
+            <div style={{fontSize:'0.75rem',color:T.textPrimary}}>{r.p}</div>
+            <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.textMuted,marginTop:2}}>{r.t}</div>
+          </div>
+          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.textSecondary}}>{r.v}</div>
         </div>
       ))}
-      <div style={{marginTop:8,padding:'7px',textAlign:'center',borderRadius:4,
-        background:'rgba(34,197,94,0.12)',border:'1px solid rgba(34,197,94,0.2)',
-        fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.green}}>
-        ✓ Remisión enviada al sistema
-      </div>
     </div>
   )
 }
@@ -554,26 +578,31 @@ function Problema(){
 
 /* ── Funcionalidades ─────────────────────────────────────── */
 const FEATURES=[
+  {id:'pacientes',label:'Pacientes',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
+    title:'Gestión de pacientes',
+    desc:'Registra los datos de cada paciente una sola vez y tenlos disponibles en la agenda, la historia clínica y la facturación.',
+    bullets:['Datos de identificación y contacto','Asegurador y régimen de afiliación','Búsqueda por documento o nombre','Historial de atenciones por paciente'],
+    mock:<MockPacientes/>},
   {id:'agenda',label:'Agendamiento',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
     title:'Agenda digital',
-    desc:'Gestiona tus citas en tiempo real desde cualquier dispositivo. Envía recordatorios automáticos, visualiza tu semana completa y evita ausencias.',
-    bullets:['Vista diaria, semanal y mensual','Recordatorios automáticos al paciente','Control de cupos y tiempos de consulta','Registro de ausencias e inasistencias'],
+    desc:'Gestiona tus citas en tiempo real desde cualquier dispositivo. Define tu disponibilidad, admite al paciente y registra el recaudo de la consulta.',
+    bullets:['Vista diaria, semanal y mensual','Definición de disponibilidades','Control de cupos y tiempos de consulta','Admisión y recaudo','Registro de ausencias e inasistencias'],
     mock:<MockAgendamiento/>},
   {id:'historia',label:'Historia Clínica',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>,
     title:'Historia clínica electrónica',
-    desc:'Registra evoluciones, diagnósticos CIE-10, signos vitales, medicamentos y antecedentes. Toda la información del paciente en un solo lugar.',
-    bullets:['Diagnósticos con código CIE-10','Plantillas ilimitadas: crea todas las que necesites','Adjunto de exámenes e imágenes','Historial completo por paciente'],
+    desc:'Registra evoluciones, diagnósticos CIE-10 y CIE-11, signos vitales, fórmulas médicas, incapacidades y remisiones. Toda la información del paciente en un solo lugar.',
+    bullets:['Plantillas ilimitadas: crea todas las que necesites','Diagnósticos con código CIE-10 y CIE-11','Registro de fórmulas médicas e incapacidades','Remisiones a otras especialidades','Adjunto de exámenes e imágenes','Historial completo por paciente'],
     mock:<MockHistoria/>},
   {id:'facturacion',label:'Facturación',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
     title:'Facturación y RIPS',
-    desc:'Genera facturas electrónicas, controla pagos y exporta los archivos RIPS requeridos por el Ministerio de Salud. Cumplimiento normativo automático.',
-    bullets:['Factura electrónica DIAN','Generación automática de RIPS','Control de cartera y pagos','Reportes financieros por período'],
+    desc:'Genera facturas electrónicas y exporta los archivos RIPS requeridos por el Ministerio de Salud. Cumplimiento normativo automático.',
+    bullets:['Factura electrónica DIAN','Generación automática de RIPS','Reportes financieros por período'],
     mock:<MockFacturacion/>},
-  {id:'remision',label:'Remisiones',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>,
-    title:'Gestión de remisiones',
-    desc:'Crea y envía remisiones a especialistas con diagnóstico, urgencia y observaciones. Mantén trazabilidad de cada derivación en el sistema.',
-    bullets:['Remisiones con código CIE-10','Seguimiento del estado de remisión','Registro de contrarremisiones','Integración con redes de referencia'],
-    mock:<MockRemision/>},
+  {id:'contratos',label:'Contratos',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 17l2-2 2 2 4-4"/></svg>,
+    title:'Contratos con pagadores',
+    desc:'Registra tus contratos con EPS, aseguradoras y pólizas, con sus tarifas y vigencias, para facturar a cada pagador según lo pactado.',
+    bullets:['Contratos por EPS, aseguradora y póliza','Tarifas por servicio en cada contrato','Atención particular con tarifa propia','Control de vigencias'],
+    mock:<MockContratos/>},
 ]
 
 function Funcionalidades(){
