@@ -24,10 +24,13 @@
     ::-webkit-scrollbar{width:4px}
     ::-webkit-scrollbar-track{background:transparent}
     ::-webkit-scrollbar-thumb{background:rgba(76,201,240,.28);border-radius:2px}
+    section[id]{scroll-margin-top:64px}
     @media(max-width:768px){
       .hide-mob{display:none !important}
-      .hero-g,.feat-g,.who-g{grid-template-columns:1fr !important}
+      .hero-g,.feat-g,.who-g,.plan-g{grid-template-columns:1fr !important}
     }
+    @media(min-width:769px){ .show-mob{display:none !important} }
+    @media(max-width:1080px){ .nav-links{display:none !important} .nav-burger{display:flex !important} }
   </style>
   <template id="__bundler_thumbnail" data-bg-color="#06070A">
     <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#06070A"/><defs><linearGradient id="cgt" x1="150" y1="30" x2="215" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#5FF3E5"/><stop offset="1" stop-color="#47CAFF"/></linearGradient></defs><g transform="translate(490 290)"><circle cx="110" cy="110" r="86" fill="none" stroke="#F2F7FC" stroke-width="48" stroke-dasharray="324.21 216.14" stroke-dashoffset="-55.54"/><circle cx="110" cy="110" r="86" fill="none" stroke="url(#cgt)" stroke-width="48" stroke-dasharray="105.07 435.29" stroke-dashoffset="-379.75"/></g></svg>
@@ -213,7 +216,7 @@ function MockAgendamiento(){
                 background:v?T.accentGlow:'rgba(255,255,255,0.02)',
                 border:`1px solid ${v?T.accentBorder:'rgba(255,255,255,0.04)'}`,
                 display:'flex',alignItems:'center',justifyContent:'center'}}>
-                {v&&<div style={{width:'70%',height:8,borderRadius:2,background:T.grad,opacity:0.7}}/>}
+                {v?<div style={{width:'70%',height:8,borderRadius:2,background:T.grad,opacity:0.7}}/>:null}
               </div>
             ))}
           </React.Fragment>
@@ -303,31 +306,55 @@ function MockFacturacion(){
   )
 }
 
-function MockRemision(){
+function MockPacientes(){
+  return (
+    <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.15)',
+      padding:'1.2rem',animation:'fadeIn .3s ease'}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'0.8rem'}}>
+        <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.accent,
+          letterSpacing:'0.12em',textTransform:'uppercase'}}>Pacientes</div>
+        <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.58rem',color:T.textMuted,
+          border:'1px solid rgba(255,255,255,0.08)',borderRadius:4,padding:'4px 10px'}}>Buscar por documento…</div>
+      </div>
+      {[{n:'Carlos Mendoza',d:'CC 1.088.245.310',e:'EPS · Contributivo'},
+        {n:'Ana Rodríguez',d:'CC 42.117.906',e:'Prepagada'},
+        {n:'Luis Pérez',d:'CC 10.135.442',e:'Particular'},
+        {n:'María García',d:'TI 1.004.556.871',e:'EPS · Subsidiado'},
+      ].map(r=>(
+        <div key={r.n} style={{display:'flex',justifyContent:'space-between',alignItems:'center',
+          padding:'8px 0',borderBottom:'1px solid rgba(255,255,255,0.04)'}}>
+          <div>
+            <div style={{fontSize:'0.75rem',color:T.textPrimary}}>{r.n}</div>
+            <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.textMuted,marginTop:2}}>{r.d}</div>
+          </div>
+          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.accent,
+            background:T.accentGlow,border:`1px solid ${T.accentBorder}`,borderRadius:4,padding:'3px 8px'}}>{r.e}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function MockContratos(){
   return (
     <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.15)',
       padding:'1.2rem',animation:'fadeIn .3s ease'}}>
       <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.accent,
-        letterSpacing:'0.12em',textTransform:'uppercase',marginBottom:'0.8rem'}}>Nueva remisión</div>
-      {[
-        {l:'Paciente',v:'Carlos Mendoza — PAC-00247'},
-        {l:'Especialidad destino',v:'Cardiología'},
-        {l:'Diagnóstico CIE-10',v:'I20 — Angina pectoris'},
-        {l:'Urgencia',v:'Prioritaria'},
-        {l:'Observaciones',v:'Dolor torácico recurrente, requiere evaluación...'},
-      ].map(f=>(
-        <div key={f.l} style={{marginBottom:7,paddingBottom:7,
-          borderBottom:'1px solid rgba(255,255,255,0.04)'}}>
-          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.55rem',
-            color:T.textMuted,letterSpacing:'0.08em',textTransform:'uppercase',marginBottom:2}}>{f.l}</div>
-          <div style={{fontSize:'0.72rem',color:T.textPrimary}}>{f.v}</div>
+        letterSpacing:'0.12em',textTransform:'uppercase',marginBottom:'0.8rem'}}>Contratos vigentes</div>
+      {[{p:'EPS régimen contributivo',t:'Evento · Tarifa SOAT −20%',v:'Vence 31 dic 2026'},
+        {p:'EPS régimen subsidiado',t:'Evento · Tarifa propia',v:'Vence 30 jun 2027'},
+        {p:'Medicina prepagada',t:'Póliza de salud',v:'Vence 31 mar 2027'},
+        {p:'Particular',t:'Tarifa del consultorio',v:'Sin vencimiento'},
+      ].map(r=>(
+        <div key={r.p} style={{display:'flex',justifyContent:'space-between',alignItems:'center',
+          padding:'8px 0',borderBottom:'1px solid rgba(255,255,255,0.04)'}}>
+          <div>
+            <div style={{fontSize:'0.75rem',color:T.textPrimary}}>{r.p}</div>
+            <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.textMuted,marginTop:2}}>{r.t}</div>
+          </div>
+          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.textSecondary}}>{r.v}</div>
         </div>
       ))}
-      <div style={{marginTop:8,padding:'7px',textAlign:'center',borderRadius:4,
-        background:'rgba(34,197,94,0.12)',border:'1px solid rgba(34,197,94,0.2)',
-        fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.green}}>
-        ✓ Remisión enviada al sistema
-      </div>
     </div>
   )
 }
@@ -339,9 +366,18 @@ function MedovaMark({ size=30 }){
 }
 
 /* ── Navbar ──────────────────────────────────────────────── */
+const NAV_LINKS=[
+  {label:'El problema',href:'#problema'},
+  {label:'Funcionalidades',href:'#funcionalidades'},
+  {label:'Para quién',href:'#para-quien'},
+  {label:'Planes y precios',href:'#planes'},
+  {label:'Demo',href:'#demo'},
+]
+
 function Navbar(){
   const [scrolled,setScrolled]=React.useState(false)
   const [progress,setProgress]=React.useState(0)
+  const [open,setOpen]=React.useState(false)
   React.useEffect(()=>{
     const fn=()=>{
       setScrolled(window.scrollY>50)
@@ -350,57 +386,87 @@ function Navbar(){
     }
     window.addEventListener('scroll',fn); return()=>window.removeEventListener('scroll',fn)
   },[])
+  const linkStyle={fontFamily:"'JetBrains Mono',monospace",fontSize:'0.68rem',
+    color:T.textSecondary,letterSpacing:'0.1em',textTransform:'uppercase',transition:'color .2s'}
   return (
     <nav style={{position:'fixed',top:0,left:0,right:0,zIndex:200,height:64,
-      display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 5vw',
-      background:scrolled?`${T.bgDeep}f2`:`${T.bgDeep}bb`,
+      display:'flex',alignItems:'center',justifyContent:'space-between',gap:'1.5rem',padding:'0 5vw',
+      background:(scrolled||open)?`${T.bgDeep}f2`:`${T.bgDeep}bb`,
       backdropFilter:'blur(24px)',
       borderBottom:`1px solid ${scrolled?T.accentBorder:'rgba(76,201,240,0.06)'}`,
       transition:'background .3s,border-color .3s'}}>
       <div style={{position:'absolute',bottom:0,left:0,height:2,width:`${progress*100}%`,
         background:T.grad,transition:'width .1s linear',zIndex:1}}/>
-      {/* Back to GISOSA */}
-      <a href="index.html" style={{display:'flex',alignItems:'center',gap:8,
-        fontFamily:"'JetBrains Mono',monospace",fontSize:'0.68rem',
-        color:T.textMuted,letterSpacing:'0.1em',textTransform:'uppercase',
-        transition:'color .2s'}}
-        onMouseEnter={e=>e.currentTarget.style.color=T.accent}
-        onMouseLeave={e=>e.currentTarget.style.color=T.textMuted}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-        GISOSA
-      </a>
-      {/* Product brand */}
-      <div style={{display:'flex',alignItems:'center',gap:10}}>
-        <MedovaMark size={32}/>
-        <div>
-          <span style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:600,
-            fontSize:'1.15rem',letterSpacing:'0.06em',color:T.textPrimary}}>MEDOVA</span>
-          <span style={{fontFamily:"Barlow,sans-serif",fontWeight:400,fontSize:'0.5rem',
-            color:T.textMuted,letterSpacing:'0.24em',display:'block',marginTop:-1}}>
-            GISOSA HEALTH TECH
-          </span>
-        </div>
+      {/* Back to GISOSA + product brand */}
+      <div style={{display:'flex',alignItems:'center',gap:'1.4rem'}}>
+        <a href="index.html" aria-label="Volver a GISOSA" style={{display:'flex',alignItems:'center',gap:6,
+          fontFamily:"'JetBrains Mono',monospace",fontSize:'0.68rem',
+          color:T.textMuted,letterSpacing:'0.1em',textTransform:'uppercase',
+          transition:'color .2s'}}
+          onMouseEnter={e=>e.currentTarget.style.color=T.accent}
+          onMouseLeave={e=>e.currentTarget.style.color=T.textMuted}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          <span className="hide-mob">GISOSA</span>
+        </a>
+        <a href="#" style={{display:'flex',alignItems:'center',gap:10}}>
+          <MedovaMark size={32}/>
+          <div>
+            <span style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:600,
+              fontSize:'1.15rem',letterSpacing:'0.06em',color:T.textPrimary}}>MEDOVA</span>
+            <span style={{fontFamily:"Barlow,sans-serif",fontWeight:400,fontSize:'0.5rem',
+              color:T.textMuted,letterSpacing:'0.24em',display:'block',marginTop:-1}}>
+              GISOSA HEALTH TECH
+            </span>
+          </div>
+        </a>
       </div>
-      <a href="#demo" style={{display:'none'}} className="hide-mob"/>
-      <a href="#demo" style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,
-        fontSize:'0.85rem',letterSpacing:'0.08em',textTransform:'uppercase',
-        background:T.grad,color:'#050608',padding:'8px 22px',borderRadius:3,
-        display:'inline-block',transition:'opacity .2s,transform .2s'}}
-        className="hide-mob"
-        onMouseEnter={e=>{e.currentTarget.style.opacity='.85';e.currentTarget.style.transform='translateY(-1px)'}}
-        onMouseLeave={e=>{e.currentTarget.style.opacity='1';e.currentTarget.style.transform='translateY(0)'}}>
-        Demo gratuita
-      </a>
+      {/* Section links */}
+      <div className="nav-links" style={{display:'flex',alignItems:'center',gap:'1.6rem'}}>
+        {NAV_LINKS.map(l=>(
+          <a key={l.href} href={l.href} style={linkStyle}
+            onMouseEnter={e=>e.currentTarget.style.color=T.accent}
+            onMouseLeave={e=>e.currentTarget.style.color=T.textSecondary}>{l.label}</a>
+        ))}
+      </div>
+      <div style={{display:'flex',alignItems:'center',gap:12}}>
+        <a href="#demo" style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,
+          fontSize:'0.85rem',letterSpacing:'0.08em',textTransform:'uppercase',
+          background:T.grad,color:'#050608',padding:'8px 22px',borderRadius:3,
+          display:'inline-block',transition:'opacity .2s,transform .2s'}}
+          className="hide-mob"
+          onMouseEnter={e=>{e.currentTarget.style.opacity='.85';e.currentTarget.style.transform='translateY(-1px)'}}
+          onMouseLeave={e=>{e.currentTarget.style.opacity='1';e.currentTarget.style.transform='translateY(0)'}}>
+          Demo gratuita
+        </a>
+        <button className="nav-burger" onClick={()=>setOpen(!open)} aria-label="Menú" aria-expanded={open}
+          style={{display:'none',alignItems:'center',justifyContent:'center',width:40,height:40,
+            background:'none',border:`1px solid ${T.accentBorder}`,borderRadius:6,cursor:'pointer'}}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={T.textPrimary} strokeWidth="2">
+            {open
+              ? <><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></>
+              : <><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></>}
+          </svg>
+        </button>
+      </div>
+      {open&&(
+        <div style={{position:'absolute',top:64,left:0,right:0,background:T.bgDeep,
+          backdropFilter:'blur(24px)',borderBottom:`1px solid ${T.accentBorder}`,
+          padding:'0.6rem 5vw 1.2rem',display:'flex',flexDirection:'column'}}>
+          {NAV_LINKS.map(l=>(
+            <a key={l.href} href={l.href} onClick={()=>setOpen(false)}
+              style={{...linkStyle,fontSize:'0.78rem',color:T.textPrimary,padding:'14px 0',
+                borderBottom:'1px solid rgba(255,255,255,0.05)'}}>{l.label}</a>
+          ))}
+        </div>
+      )}
     </nav>
   )
 }
 
 /* ── Hero ────────────────────────────────────────────────── */
 function Hero(){
-  const [ref,vis]=useReveal()
-  const c1=useCounter(200,1800,vis), c2=useCounter(98,1600,vis), c3=useCounter(4,1000,vis)
   return (
     <section style={{minHeight:'100vh',display:'flex',alignItems:'center',
       padding:'100px 5vw 60px',position:'relative',overflow:'hidden',background:T.bgDeep}}>
@@ -429,7 +495,7 @@ function Hero(){
               padding:'5px 14px',borderRadius:99}}>
               <span style={{width:5,height:5,background:T.green,borderRadius:'50%',
                 animation:'pulse-dot 2s ease infinite',flexShrink:0}}/>
-              GISOSA Health Tech · MVP disponible
+              GISOSA Health Tech
             </div>
           </Reveal>
 
@@ -480,19 +546,6 @@ function Hero(){
             </a>
           </Reveal>
 
-          {/* Stats */}
-          <div ref={ref} style={{display:'flex',gap:'2rem',paddingTop:'1.8rem',
-            borderTop:`1px solid ${T.accentBorder}`,flexWrap:'wrap'}}>
-            {[{n:`+${c1}`,l:'Consultas gestionadas'},{n:`${c2}%`,l:'Satisfacción en piloto'},{n:c3,l:'Módulos integrados'}].map(s=>(
-              <div key={s.l}>
-                <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:900,
-                  fontSize:'2.4rem',lineHeight:1,background:T.grad,
-                  WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>{s.n}</div>
-                <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.58rem',
-                  color:T.textMuted,textTransform:'uppercase',letterSpacing:'0.1em',marginTop:3}}>{s.l}</div>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* App mockup */}
@@ -525,7 +578,7 @@ function Problema(){
       t:'Sistemas costosos',p:'Las Historias Clínicas Electrónicas del mercado están diseñadas para grandes IPS. Para un consultorio o médico independiente son demasiado complejas y caras.'},
   ]
   return (
-    <section style={{background:T.bgMid,padding:'80px 5vw',
+    <section id="problema" style={{background:T.bgMid,padding:'80px 5vw',
       borderTop:'1px solid rgba(76,201,240,0.09)',borderBottom:'1px solid rgba(76,201,240,0.09)'}}>
       <div style={{maxWidth:1200,margin:'0 auto'}}>
         <Reveal style={{textAlign:'center',marginBottom:'3rem'}}>
@@ -535,7 +588,7 @@ function Problema(){
           </p>
           <h2 style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,
             textTransform:'uppercase',lineHeight:0.93,fontSize:'clamp(2rem,3.5vw,3rem)'}}>
-            Los prestadores pequeños merecen{' '}
+            Las IPS merecen{' '}
             <span style={{background:T.grad,WebkitBackgroundClip:'text',
               WebkitTextFillColor:'transparent',backgroundClip:'text'}}>mejores herramientas</span>
           </h2>
@@ -569,26 +622,31 @@ function Problema(){
 
 /* ── Funcionalidades ─────────────────────────────────────── */
 const FEATURES=[
+  {id:'pacientes',label:'Pacientes',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
+    title:'Gestión de pacientes',
+    desc:'Registra los datos de cada paciente una sola vez y tenlos disponibles en la agenda, la historia clínica y la facturación.',
+    bullets:['Datos de identificación y contacto','Asegurador y régimen de afiliación','Búsqueda por documento o nombre','Historial de atenciones por paciente'],
+    mock:<MockPacientes/>},
   {id:'agenda',label:'Agendamiento',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
     title:'Agenda digital',
-    desc:'Gestiona tus citas en tiempo real desde cualquier dispositivo. Envía recordatorios automáticos, visualiza tu semana completa y evita ausencias.',
-    bullets:['Vista diaria, semanal y mensual','Recordatorios automáticos al paciente','Control de cupos y tiempos de consulta','Registro de ausencias e inasistencias'],
+    desc:'Gestiona tus citas en tiempo real desde cualquier dispositivo. Define tu disponibilidad, admite al paciente y registra el recaudo de la consulta.',
+    bullets:['Vista diaria, semanal y mensual','Definición de disponibilidades','Control de cupos y tiempos de consulta','Admisión y recaudo','Registro de ausencias e inasistencias'],
     mock:<MockAgendamiento/>},
   {id:'historia',label:'Historia Clínica',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>,
     title:'Historia clínica electrónica',
-    desc:'Registra evoluciones, diagnósticos CIE-10, signos vitales, medicamentos y antecedentes. Toda la información del paciente en un solo lugar.',
-    bullets:['Diagnósticos con código CIE-10','Plantillas ilimitadas: crea todas las que necesites','Adjunto de exámenes e imágenes','Historial completo por paciente'],
+    desc:'Registra evoluciones, diagnósticos CIE-10 y CIE-11, signos vitales, fórmulas médicas, incapacidades y remisiones. Toda la información del paciente en un solo lugar.',
+    bullets:['Plantillas ilimitadas: crea todas las que necesites','Diagnósticos con código CIE-10 y CIE-11','Registro de fórmulas médicas e incapacidades','Remisiones a otras especialidades','Adjunto de exámenes e imágenes','Historial completo por paciente'],
     mock:<MockHistoria/>},
   {id:'facturacion',label:'Facturación',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
     title:'Facturación y RIPS',
-    desc:'Genera facturas electrónicas, controla pagos y exporta los archivos RIPS requeridos por el Ministerio de Salud. Cumplimiento normativo automático.',
-    bullets:['Factura electrónica DIAN','Generación automática de RIPS','Control de cartera y pagos','Reportes financieros por período'],
+    desc:'Genera facturas electrónicas y exporta los archivos RIPS requeridos por el Ministerio de Salud. Cumplimiento normativo automático.',
+    bullets:['Factura electrónica DIAN','Generación automática de RIPS','Reportes financieros por período'],
     mock:<MockFacturacion/>},
-  {id:'remision',label:'Remisiones',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>,
-    title:'Gestión de remisiones',
-    desc:'Crea y envía remisiones a especialistas con diagnóstico, urgencia y observaciones. Mantén trazabilidad de cada derivación en el sistema.',
-    bullets:['Remisiones con código CIE-10','Seguimiento del estado de remisión','Registro de contrarremisiones','Integración con redes de referencia'],
-    mock:<MockRemision/>},
+  {id:'contratos',label:'Contratos',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 17l2-2 2 2 4-4"/></svg>,
+    title:'Contratos con pagadores',
+    desc:'Registra tus contratos con EPS, aseguradoras y pólizas, con sus tarifas y vigencias, para facturar a cada pagador según lo pactado.',
+    bullets:['Contratos por EPS, aseguradora y póliza','Tarifas por servicio en cada contrato','Atención particular con tarifa propia','Control de vigencias'],
+    mock:<MockContratos/>},
 ]
 
 function Funcionalidades(){
@@ -668,18 +726,15 @@ function Funcionalidades(){
 /* ── Para quién ──────────────────────────────────────────── */
 function ParaQuien(){
   const profiles=[
-    {icon:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4CC9F0" strokeWidth="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
-      t:'Médico independiente',p:'Practica en tu consultorio propio o en clínica. Necesitas una herramienta ágil que no te dé más carga administrativa, sino que te la quite.',
-      bullets:['Sin pago de implementación','Acceso desde cualquier dispositivo','Soporte por WhatsApp']},
     {icon:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4CC9F0" strokeWidth="1.6"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
-      t:'Consultorio médico',p:'Manejas un equipo de 1 a 5 personas. Necesitas centralizar la información, coordinar la agenda y generar reportes sin contratar un equipo de sistemas.',
-      bullets:['Multi-usuario con roles','Consolidado de facturación','Reportes de productividad']},
+      t:'Consultorio o profesional independiente',p:'Atiendes en tu consultorio propio o en clínica, solo o con un equipo pequeño. Necesitas una herramienta ágil que centralice la información, coordine la agenda y te quite carga administrativa, sin contratar un equipo de sistemas.',
+      bullets:['Sin pago de implementación','Acceso desde cualquier dispositivo','Multi-usuario con roles','Soporte por WhatsApp']},
     {icon:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4CC9F0" strokeWidth="1.6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>,
-      t:'IPS pequeña',p:'Tienes varios profesionales y especialidades. Necesitas trazabilidad, cumplimiento normativo con RIPS y una historia clínica unificada por paciente.',
+      t:'IPS',p:'Tienes varios profesionales y especialidades. Necesitas trazabilidad, cumplimiento normativo con RIPS y una historia clínica unificada por paciente.',
       bullets:['Multi-sede y multi-especialidad','Generación de RIPS automática','Historial clínico unificado']},
   ]
   return (
-    <section style={{background:T.bgMid,padding:'100px 5vw',
+    <section id="para-quien" style={{background:T.bgMid,padding:'100px 5vw',
       borderTop:'1px solid rgba(76,201,240,0.09)',borderBottom:'1px solid rgba(76,201,240,0.09)'}}>
       <div style={{maxWidth:1200,margin:'0 auto'}}>
         <Reveal style={{marginBottom:'0.8rem'}}>
@@ -694,7 +749,7 @@ function ParaQuien(){
               WebkitTextFillColor:'transparent',backgroundClip:'text'}}>prestador colombiano</span>
           </h2>
         </Reveal>
-        <div className="who-g" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24}}>
+        <div className="who-g" style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:24}}>
           {profiles.map((p,i)=>(
             <Reveal key={p.t} delay={i*0.12}>
               <div style={{background:T.bgSurface,border:`1px solid ${T.accentBorder}`,
@@ -731,6 +786,112 @@ function ParaQuien(){
   )
 }
 
+/* ── Planes y precios (valores del cotizador MEDOVA) ─────── */
+const PLANES=[
+  {id:'S',nombre:'Plan S',sub:'Básico individual',precio:'$119.000',
+    para:'Para el profesional independiente que atiende en un solo consultorio.',
+    items:['2 usuarios: 1 médico y 1 administrativo','1 sede y 1 consultorio','Pacientes particulares','Atención de pacientes ilimitada','Implementación sin costo']},
+  {id:'M',nombre:'Plan M',sub:'Consultorio pro',precio:'$199.000',destacado:true,
+    para:'Para consultorios con varios profesionales, ambientes o pagadores.',
+    items:['3 usuarios: 2 médicos y 1 administrativo','1 sede, hasta 2 áreas y 4 consultorios','Particulares y contratos con pagadores','Atención de pacientes ilimitada','Implementación sin costo']},
+]
+
+function Planes(){
+  return (
+    <section id="planes" style={{background:T.bgDeep,padding:'100px 5vw',position:'relative',zIndex:1,
+      borderBottom:'1px solid rgba(76,201,240,0.09)'}}>
+      <div style={{maxWidth:1200,margin:'0 auto'}}>
+        <Reveal style={{marginBottom:'0.8rem'}}>
+          <p style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.7rem',
+            color:T.accent,letterSpacing:'0.18em',textTransform:'uppercase'}}>// Planes y precios</p>
+        </Reveal>
+        <Reveal delay={0.1} style={{marginBottom:'3rem'}}>
+          <h2 style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,
+            textTransform:'uppercase',lineHeight:0.93,fontSize:'clamp(2.4rem,4vw,3.5rem)'}}>
+            Un plan para{' '}
+            <span style={{background:T.grad,WebkitBackgroundClip:'text',
+              WebkitTextFillColor:'transparent',backgroundClip:'text'}}>cada consultorio</span>
+          </h2>
+        </Reveal>
+        <div className="plan-g" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24,alignItems:'stretch'}}>
+          {PLANES.map((pl,i)=>(
+            <Reveal key={pl.id} delay={i*0.12} style={{height:'100%'}}>
+              <div style={{background:pl.destacado?'linear-gradient(160deg,rgba(95,243,229,0.07),rgba(71,202,255,0.03) 60%,transparent),'+T.bgSurface:T.bgSurface,
+                border:`1px solid ${pl.destacado?T.accent:T.accentBorder}`,borderRadius:18,
+                padding:'2.2rem',height:'100%',position:'relative',overflow:'hidden',
+                display:'flex',flexDirection:'column'}}>
+                {pl.destacado&&(
+                  <div style={{position:'absolute',top:18,right:18,fontFamily:"'JetBrains Mono',monospace",
+                    fontSize:'0.58rem',letterSpacing:'0.12em',textTransform:'uppercase',color:'#050608',
+                    background:'linear-gradient(180deg,#5FF3E5,#47CAFF)',padding:'4px 10px',borderRadius:99}}>
+                    Recomendado
+                  </div>
+                )}
+                <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:'1.6rem',
+                  textTransform:'uppercase',letterSpacing:'0.04em',color:T.textPrimary,lineHeight:1}}>{pl.nombre}</div>
+                <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.66rem',color:T.accent,
+                  letterSpacing:'0.14em',textTransform:'uppercase',marginTop:6}}>{pl.sub}</div>
+                <div style={{display:'flex',alignItems:'baseline',gap:6,margin:'1.6rem 0 0.4rem'}}>
+                  <span style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,fontSize:'3rem',
+                    lineHeight:1,color:T.textPrimary}}>{pl.precio}</span>
+                  <span style={{fontSize:'0.85rem',color:T.textSecondary,fontFamily:"'DM Sans',sans-serif"}}>/ mes + IVA</span>
+                </div>
+                <p style={{fontSize:'0.87rem',color:T.textSecondary,lineHeight:1.7,
+                  fontFamily:"'DM Sans',sans-serif",marginBottom:'1.4rem'}}>{pl.para}</p>
+                <div style={{display:'flex',flexDirection:'column',gap:10,marginBottom:'2rem',flex:1}}>
+                  {pl.items.map(it=>(
+                    <div key={it} style={{display:'flex',alignItems:'flex-start',gap:10}}>
+                      <div style={{width:18,height:18,flexShrink:0,marginTop:1,background:T.grad,borderRadius:4,
+                        display:'flex',alignItems:'center',justifyContent:'center'}}>
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#050608" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <span style={{fontSize:'0.87rem',color:T.textPrimary,fontFamily:"'DM Sans',sans-serif",lineHeight:1.5}}>{it}</span>
+                    </div>
+                  ))}
+                </div>
+                <a href={`https://wa.me/573117483695?text=${encodeURIComponent('Hola, me interesa el '+pl.nombre+' de MEDOVA')}`}
+                  target="_blank" rel="noopener"
+                  style={{display:'block',textAlign:'center',fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,
+                    fontSize:'0.95rem',letterSpacing:'0.08em',textTransform:'uppercase',padding:'12px 20px',borderRadius:4,
+                    background:pl.destacado?T.grad:'transparent',color:pl.destacado?'#050608':T.accent,
+                    border:pl.destacado?'none':`1px solid ${T.accentBorder}`}}>
+                  Elegir {pl.nombre}
+                </a>
+              </div>
+            </Reveal>
+          ))}
+          <Reveal delay={0.24} style={{height:'100%'}}>
+            <div style={{border:'1px dashed rgba(76,201,240,0.28)',borderRadius:18,padding:'2.2rem',
+              height:'100%',display:'flex',flexDirection:'column'}}>
+              <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:'1.6rem',
+                textTransform:'uppercase',letterSpacing:'0.04em',color:T.textPrimary,lineHeight:1}}>IPS y varias sedes</div>
+              <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.66rem',color:T.accent,
+                letterSpacing:'0.14em',textTransform:'uppercase',marginTop:6}}>A la medida</div>
+              <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,fontSize:'2.2rem',
+                lineHeight:1,color:T.textPrimary,margin:'1.6rem 0 0.4rem'}}>Hablemos</div>
+              <p style={{fontSize:'0.87rem',color:T.textSecondary,lineHeight:1.7,
+                fontFamily:"'DM Sans',sans-serif",marginBottom:'1.4rem',flex:1}}>
+                Si tienes más de una sede, más consultorios o necesitas facturación electrónica y RIPS
+                dentro del software, preparamos una propuesta para tu institución.
+              </p>
+              <a href="https://wa.me/573117483695?text=Hola,%20quiero%20una%20propuesta%20de%20MEDOVA%20para%20mi%20IPS"
+                target="_blank" rel="noopener"
+                style={{display:'block',textAlign:'center',fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,
+                  fontSize:'0.95rem',letterSpacing:'0.08em',textTransform:'uppercase',padding:'12px 20px',borderRadius:4,
+                  color:T.accent,border:`1px solid ${T.accentBorder}`}}>
+                Solicitar propuesta
+              </a>
+            </div>
+          </Reveal>
+        </div>
+        <p style={{marginTop:'1.6rem',fontSize:'0.82rem',color:T.textSecondary,fontFamily:"'DM Sans',sans-serif",lineHeight:1.7}}>
+          Usuario adicional: $28.000 al mes. Valores en pesos colombianos, antes de IVA.
+        </p>
+      </div>
+    </section>
+  )
+}
+
 /* ── Demo CTA ────────────────────────────────────────────── */
 function Demo(){
   return (
@@ -746,13 +907,6 @@ function Demo(){
               background:'radial-gradient(circle,rgba(76,201,240,0.07) 0%,transparent 70%)',
               pointerEvents:'none'}}/>
             <div style={{position:'relative',zIndex:1}}>
-              <p style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.68rem',
-                color:T.green,letterSpacing:'0.15em',textTransform:'uppercase',marginBottom:'1rem',
-                display:'flex',alignItems:'center',justifyContent:'center',gap:8}}>
-                <span style={{width:6,height:6,background:T.green,borderRadius:'50%',
-                  animation:'pulse-dot 2s ease infinite'}}/>
-                MVP disponible — Acceso anticipado gratuito
-              </p>
               <h2 style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:900,
                 textTransform:'uppercase',lineHeight:0.93,
                 fontSize:'clamp(2.4rem,4.5vw,4rem)',marginBottom:'1.2rem'}}>
@@ -762,8 +916,8 @@ function Demo(){
               </h2>
               <p style={{fontSize:'1rem',color:T.textSecondary,maxWidth:520,
                 margin:'0 auto 2.5rem',lineHeight:1.78,fontFamily:"'DM Sans',sans-serif"}}>
-                Estamos en fase de acceso anticipado y buscamos consultorios e IPS pequeñas
-                que quieran ser los primeros en usar MEDOVA — sin costo.
+                Estamos en fase de acceso anticipado y buscamos consultorios, profesionales independientes e IPS
+                que quieran ser los primeros en usar MEDOVA.
               </p>
               <div style={{display:'flex',gap:12,justifyContent:'center',flexWrap:'wrap'}}>
                 <a href="https://wa.me/573117483695?text=Hola,%20me%20interesa%20conocer%20MEDOVA" target="_blank" rel="noopener"
@@ -792,7 +946,7 @@ function Demo(){
               </div>
               <p style={{marginTop:'1.5rem',fontFamily:"'JetBrains Mono',monospace",
                 fontSize:'0.62rem',color:T.textMuted,letterSpacing:'0.1em'}}>
-                Sin tarjeta de crédito · Sin contrato · Soporte incluido
+                Sin tarjeta de crédito · Soporte incluido
               </p>
             </div>
           </div>
@@ -844,6 +998,7 @@ function App(){
       <Problema/>
       <Funcionalidades/>
       <ParaQuien/>
+      <Planes/>
       <Demo/>
       <Footer/>
     </div>
