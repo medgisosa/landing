@@ -262,6 +262,21 @@ function Navbar() {
 }
 
 /* ── Hero Visuals ────────────────────────────────────────── */
+function HeroTag({ label, value, s, dur, delay=0, reverse=false }) {
+  const theme = useTheme()
+  return (
+    <div style={{position:'absolute',...s,zIndex:3,whiteSpace:'nowrap',
+      background:theme.bgCard,border:`1px solid ${theme.accentBorder}`,
+      borderRadius:10,padding:'10px 16px',backdropFilter:'blur(16px)',
+      animation:`fadeIn .7s ease ${delay}s both, float ${dur}s ease-in-out ${delay}s infinite${reverse?' reverse':''}`}}>
+      <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.58rem',
+        color:theme.accent,letterSpacing:'.12em',textTransform:'uppercase',marginBottom:3}}>{label}</div>
+      <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,
+        fontSize:'.95rem',color:theme.textPrimary}}>{value}</div>
+    </div>
+  )
+}
+
 function HeroNetwork() {
   const theme = useTheme()
   const u = React.useId().replace(/:/g,'x')
@@ -301,19 +316,13 @@ function HeroNetwork() {
         ))}
       </svg>
       {[
-        {label:'Sistema',value:'✓ Habilitado',s:{top:'10%',left:'5%'},anim:'float 4s ease-in-out infinite'},
-        {label:'Cobertura',value:'Nacional',s:{bottom:'12%',right:'5%'},anim:'float 5.5s ease-in-out infinite reverse'},
-      ].map(c=>(
-        <div key={c.label} style={{position:'absolute',...c.s,
-          background:theme.bgCard,border:`1px solid ${theme.accentBorder}`,
-          borderRadius:10,padding:'10px 16px',backdropFilter:'blur(16px)',
-          animation:c.anim}}>
-          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.58rem',
-            color:theme.accent,letterSpacing:'.12em',textTransform:'uppercase',marginBottom:3}}>{c.label}</div>
-          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,
-            fontSize:'.95rem',color:theme.textPrimary}}>{c.value}</div>
-        </div>
-      ))}
+        {label:'Sistema',value:'✓ Habilitado',s:{top:'6%',left:'4%'},dur:4},
+        {label:'MEDOVA',value:'Software clínico',s:{top:'2%',right:'6%'},dur:5.2},
+        {label:'Healthtech',value:'IA + Analítica',s:{top:'40%',left:'-4%'},dur:4.6},
+        {label:'Cuentas médicas',value:'Radicación · Glosas',s:{top:'46%',right:'-6%'},dur:5.8},
+        {label:'Facturación',value:'FEV · RIPS',s:{bottom:'6%',left:'10%'},dur:4.3},
+        {label:'Cobertura',value:'Nacional',s:{bottom:'14%',right:'4%'},dur:5.5},
+      ].map((c,i)=><HeroTag key={c.label} {...c} delay={i*.18} reverse={i%2===1}/>)}
     </div>
   )
 }
@@ -352,19 +361,13 @@ function HeroMonogram() {
         </defs>
       </svg>
       {[
-        {label:'Estado',value:'✓ Habilitado',s:{top:32,left:-32},anim:'float 4s ease-in-out infinite'},
-        {label:'Cobertura',value:'Colombia',s:{bottom:24,right:-36},anim:'float 5s ease-in-out infinite reverse'},
-      ].map(c=>(
-        <div key={c.label} style={{position:'absolute',...c.s,
-          background:theme.bgCard,border:`1px solid ${theme.accentBorder}`,
-          borderRadius:10,padding:'10px 16px',backdropFilter:'blur(16px)',
-          animation:c.anim,zIndex:3}}>
-          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.58rem',
-            color:theme.accent,letterSpacing:'.1em',textTransform:'uppercase',marginBottom:3}}>{c.label}</div>
-          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,
-            fontSize:'.95rem',color:theme.textPrimary}}>{c.value}</div>
-        </div>
-      ))}
+        {label:'Estado',value:'✓ Habilitado',s:{top:32,left:-32},dur:4},
+        {label:'MEDOVA',value:'Software clínico',s:{top:-8,right:-28},dur:5.2},
+        {label:'Healthtech',value:'IA + Analítica',s:{top:150,left:-84},dur:4.6},
+        {label:'Cuentas médicas',value:'Radicación · Glosas',s:{top:182,right:-72},dur:5.8},
+        {label:'Facturación',value:'FEV · RIPS',s:{bottom:-14,left:-16},dur:4.3},
+        {label:'Cobertura',value:'Colombia',s:{bottom:24,right:-36},dur:5},
+      ].map((c,i)=><HeroTag key={c.label} {...c} delay={i*.18} reverse={i%2===1}/>)}
     </div>
   )
 }
