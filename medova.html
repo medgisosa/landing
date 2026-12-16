@@ -30,7 +30,6 @@
       .hero-g,.feat-g,.who-g,.plan-g{grid-template-columns:1fr !important}
     }
     @media(min-width:769px){ .show-mob{display:none !important} }
-    @media(max-width:520px){ .cap-tabs{flex-wrap:nowrap !important} .cap-tabs button{padding:8px 12px !important;font-size:.74rem !important;letter-spacing:.03em !important} }
     @media(max-width:1080px){ .nav-links{display:none !important} .nav-burger{display:flex !important} }
   </style>
   <template id="__bundler_thumbnail" data-bg-color="#06070A">
@@ -196,74 +195,52 @@ function AppDashboard(){
 }
 
 /* Feature mockups */
-function MockAgendamiento(){
-  const days=['L','M','X','J','V']
-  const slots=[[1,0,1,0,1],[0,1,1,1,0],[1,1,0,0,1],[0,0,1,1,0]]
+/* ── Captura real del sistema (con vista ampliada) ───────── */
+function CapturaReal({ src, label }){
+  const [zoom,setZoom]=React.useState(false)
+  React.useEffect(()=>{
+    if(!zoom) return
+    const onKey=e=>{ if(e.key==='Escape') setZoom(false) }
+    addEventListener('keydown',onKey); return ()=>removeEventListener('keydown',onKey)
+  },[zoom])
+  const alt=`Captura real de MEDOVA: módulo ${label}`
   return (
-    <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.15)',
-      padding:'1.2rem',animation:'fadeIn .3s ease'}}>
-      <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.accent,
-        letterSpacing:'0.12em',textTransform:'uppercase',marginBottom:'0.8rem'}}>Agenda semanal</div>
-      <div style={{display:'grid',gridTemplateColumns:'40px repeat(5,1fr)',gap:4}}>
-        <div/>
-        {days.map(d=><div key={d} style={{textAlign:'center',fontFamily:"'JetBrains Mono',monospace",
-          fontSize:'0.58rem',color:T.textMuted,paddingBottom:4}}>{d}</div>)}
-        {['08:00','09:00','10:00','11:00'].map((h,ri)=>(
-          <React.Fragment key={h}>
-            <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.55rem',
-              color:T.textMuted,display:'flex',alignItems:'center'}}>{h}</div>
-            {slots[ri].map((v,ci)=>(
-              <div key={ci} style={{height:28,borderRadius:4,
-                background:v?T.accentGlow:'rgba(255,255,255,0.02)',
-                border:`1px solid ${v?T.accentBorder:'rgba(255,255,255,0.04)'}`,
-                display:'flex',alignItems:'center',justifyContent:'center'}}>
-                {v?<div style={{width:'70%',height:8,borderRadius:2,background:T.grad,opacity:0.7}}/>:null}
-              </div>
+    <div style={{animation:'fadeIn .3s ease'}}>
+      <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.18)',
+        overflow:'hidden',boxShadow:'0 24px 60px rgba(0,0,0,0.5)'}}>
+        <div style={{background:'#080A0F',padding:'8px 14px',display:'flex',alignItems:'center',gap:8,
+          borderBottom:'1px solid rgba(76,201,240,0.10)'}}>
+          <div style={{display:'flex',gap:5}}>
+            {['#FF5F57','#FEBC2E','#28C840'].map((col,i)=>(
+              <div key={i} style={{width:8,height:8,borderRadius:'50%',background:col}}/>
             ))}
-          </React.Fragment>
-        ))}
-      </div>
-      <div style={{marginTop:'0.8rem',display:'flex',gap:6}}>
-        {[{c:T.accent,l:'Agendado'},{c:T.green,l:'Completado'},{c:T.textMuted,l:'Disponible'}].map(s=>(
-          <div key={s.l} style={{display:'flex',alignItems:'center',gap:4}}>
-            <div style={{width:8,height:8,borderRadius:2,background:s.c,opacity:0.7}}/>
-            <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.55rem',color:T.textMuted}}>{s.l}</span>
           </div>
-        ))}
+          <div style={{flex:1,textAlign:'center',fontFamily:"'JetBrains Mono',monospace",
+            fontSize:'0.58rem',color:T.textMuted,letterSpacing:'0.1em'}}>MEDOVA — {label}</div>
+          <div style={{width:34}}/>
+        </div>
+        <button onClick={()=>setZoom(true)} aria-label={`Ampliar captura de ${label}`}
+          style={{display:'block',width:'100%',border:'none',padding:0,background:'#F5F5F5',cursor:'zoom-in'}}>
+          <img src={src} alt={alt} width="1600" height="823"
+            style={{display:'block',width:'100%',height:'auto'}}/>
+        </button>
       </div>
-    </div>
-  )
-}
-
-function MockHistoria(){
-  return (
-    <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.15)',
-      padding:'1.2rem',animation:'fadeIn .3s ease'}}>
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'0.8rem'}}>
-        <div>
-          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:'0.95rem',
-            textTransform:'uppercase',color:T.textPrimary}}>Carlos Mendoza</div>
-          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.58rem',color:T.textMuted,marginTop:2}}>
-            Cód: PAC-00247 · 34 años · M
-          </div>
+      <p style={{marginTop:'0.7rem',textAlign:'right',fontFamily:"'JetBrains Mono',monospace",
+        fontSize:'0.58rem',color:T.textMuted,letterSpacing:'0.12em',textTransform:'uppercase'}}>
+        Captura real · clic para ampliar
+      </p>
+      {zoom&&(
+        <div onClick={()=>setZoom(false)} role="dialog" aria-label={alt}
+          style={{position:'fixed',inset:0,zIndex:300,background:'rgba(6,7,10,0.92)',
+            backdropFilter:'blur(8px)',display:'flex',alignItems:'center',justifyContent:'center',
+            padding:'4vh 3vw',cursor:'zoom-out',animation:'fadeIn .25s ease'}}>
+          <img src={src} alt={alt} style={{maxWidth:'100%',maxHeight:'100%',borderRadius:10,
+            border:'1px solid rgba(76,201,240,0.25)',boxShadow:'0 32px 80px rgba(0,0,0,0.7)'}}/>
+          <button onClick={()=>setZoom(false)} aria-label="Cerrar" style={{position:'absolute',top:18,right:22,
+            background:'none',border:`1px solid ${T.accentBorder}`,borderRadius:99,width:38,height:38,
+            color:T.textPrimary,fontSize:'1.1rem',cursor:'pointer'}}>✕</button>
         </div>
-        <div style={{background:T.accentGlow,border:`1px solid ${T.accentBorder}`,borderRadius:6,
-          padding:'4px 10px',fontFamily:"'JetBrains Mono',monospace",fontSize:'0.58rem',color:T.accent}}>
-          Activo
-        </div>
-      </div>
-      {[{l:'Motivo consulta',v:'Dolor torácico intermitente'},
-        {l:'Antecedentes',v:'HTA, DM tipo 2'},
-        {l:'Medicación actual',v:'Metformina 850mg, Losartán 50mg'},
-        {l:'Últimos signos vitales',v:'TA 130/85 · FC 78 · T 36.5°C'},
-      ].map(f=>(
-        <div key={f.l} style={{marginBottom:8,paddingBottom:8,
-          borderBottom:'1px solid rgba(255,255,255,0.04)'}}>
-          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.55rem',
-            color:T.textMuted,letterSpacing:'0.08em',textTransform:'uppercase',marginBottom:2}}>{f.l}</div>
-          <div style={{fontSize:'0.75rem',color:T.textPrimary,fontWeight:400}}>{f.v}</div>
-        </div>
-      ))}
+      )}
     </div>
   )
 }
@@ -307,35 +284,6 @@ function MockFacturacion(){
   )
 }
 
-function MockPacientes(){
-  return (
-    <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.15)',
-      padding:'1.2rem',animation:'fadeIn .3s ease'}}>
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'0.8rem'}}>
-        <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.accent,
-          letterSpacing:'0.12em',textTransform:'uppercase'}}>Pacientes</div>
-        <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.58rem',color:T.textMuted,
-          border:'1px solid rgba(255,255,255,0.08)',borderRadius:4,padding:'4px 10px'}}>Buscar por documento…</div>
-      </div>
-      {[{n:'Carlos Mendoza',d:'CC 1.088.245.310',e:'EPS · Contributivo'},
-        {n:'Ana Rodríguez',d:'CC 42.117.906',e:'Prepagada'},
-        {n:'Luis Pérez',d:'CC 10.135.442',e:'Particular'},
-        {n:'María García',d:'TI 1.004.556.871',e:'EPS · Subsidiado'},
-      ].map(r=>(
-        <div key={r.n} style={{display:'flex',justifyContent:'space-between',alignItems:'center',
-          padding:'8px 0',borderBottom:'1px solid rgba(255,255,255,0.04)'}}>
-          <div>
-            <div style={{fontSize:'0.75rem',color:T.textPrimary}}>{r.n}</div>
-            <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.textMuted,marginTop:2}}>{r.d}</div>
-          </div>
-          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.56rem',color:T.accent,
-            background:T.accentGlow,border:`1px solid ${T.accentBorder}`,borderRadius:4,padding:'3px 8px'}}>{r.e}</div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 function MockContratos(){
   return (
     <div style={{background:'#0C0E14',borderRadius:12,border:'1px solid rgba(76,201,240,0.15)',
@@ -370,7 +318,6 @@ function MedovaMark({ size=30 }){
 const NAV_LINKS=[
   {label:'El problema',href:'#problema'},
   {label:'Funcionalidades',href:'#funcionalidades'},
-  {label:'En acción',href:'#capturas'},
   {label:'Para quién',href:'#para-quien'},
   {label:'Planes y precios',href:'#planes'},
   {label:'Demo',href:'#demo'},
@@ -628,17 +575,17 @@ const FEATURES=[
     title:'Gestión de pacientes',
     desc:'Registra los datos de cada paciente una sola vez y tenlos disponibles en la agenda, la historia clínica y la facturación.',
     bullets:['Datos de identificación y contacto','Asegurador y régimen de afiliación','Búsqueda por documento o nombre','Historial de atenciones por paciente'],
-    mock:<MockPacientes/>},
+    captura:true,mock:<CapturaReal src="assets/medova-captura-pacientes.jpg" label="Pacientes"/>},
   {id:'agenda',label:'Agendamiento',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
     title:'Agenda digital',
     desc:'Gestiona tus citas en tiempo real desde cualquier dispositivo. Define tu disponibilidad, admite al paciente y registra el recaudo de la consulta.',
     bullets:['Vista diaria, semanal y mensual','Definición de disponibilidades','Control de cupos y tiempos de consulta','Admisión y recaudo','Registro de ausencias e inasistencias'],
-    mock:<MockAgendamiento/>},
+    captura:true,mock:<CapturaReal src="assets/medova-captura-agenda.jpg" label="Agenda"/>},
   {id:'historia',label:'Historia Clínica',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>,
     title:'Historia clínica electrónica',
     desc:'Registra evoluciones, diagnósticos CIE-10 y CIE-11, signos vitales, fórmulas médicas, incapacidades y remisiones. Toda la información del paciente en un solo lugar.',
     bullets:['Plantillas ilimitadas: crea todas las que necesites','Diagnósticos con código CIE-10 y CIE-11','Registro de fórmulas médicas e incapacidades','Remisiones a otras especialidades','Adjunto de exámenes e imágenes','Historial completo por paciente'],
-    mock:<MockHistoria/>},
+    captura:true,mock:<CapturaReal src="assets/medova-captura-historia-clinica.jpg" label="Historia clínica"/>},
   {id:'facturacion',label:'Facturación',icon:c=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
     title:'Facturación y RIPS',
     desc:'Genera facturas electrónicas y exporta los archivos RIPS requeridos por el Ministerio de Salud. Cumplimiento normativo automático.',
@@ -694,7 +641,7 @@ function Funcionalidades(){
           background:T.bgCard,backdropFilter:'blur(20px)',
           border:`1px solid ${T.accentBorder}`,borderTop:'none',
           borderRadius:'0 0 16px 16px',padding:'2.5rem',
-          display:'grid',gridTemplateColumns:'1fr 1fr',gap:'3rem',
+          display:'grid',gridTemplateColumns:f.captura?'0.8fr 1.2fr':'1fr 1fr',gap:'3rem',
           alignItems:'start',animation:'fadeIn .3s ease'}}>
           <div>
             <h3 style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,
@@ -721,121 +668,6 @@ function Funcionalidades(){
           <div>{f.mock}</div>
         </div>
       </div>
-    </section>
-  )
-}
-
-/* ── El sistema en acción: capturas reales ─────────────────── */
-const CAPTURAS=[
-  {id:'pacientes',label:'Pacientes',src:'assets/medova-captura-pacientes.jpg',
-    desc:'Ficha de cada paciente con su documento, asegurador y estado, con filtros por EPS, edad, ciudad y tipo de afiliación.'},
-  {id:'agenda',label:'Agenda',src:'assets/medova-captura-agenda.jpg',
-    desc:'Calendario de disponibilidad por médico, con el estado de cada día, citas, novedades y festivos.'},
-  {id:'historia',label:'Historia clínica',src:'assets/medova-captura-historia-clinica.jpg',
-    desc:'Catálogo de plantillas de historia clínica con categoría, estado de aprobación y control de versiones.'},
-]
-
-function EnAccion(){
-  const [active,setActive]=React.useState(0)
-  const [zoom,setZoom]=React.useState(false)
-  const c=CAPTURAS[active]
-  React.useEffect(()=>{
-    if(!zoom) return
-    const onKey=e=>{ if(e.key==='Escape') setZoom(false) }
-    addEventListener('keydown',onKey); return ()=>removeEventListener('keydown',onKey)
-  },[zoom])
-  return (
-    <section id="capturas" style={{background:T.bgMid,padding:'100px 5vw',position:'relative',
-      overflow:'hidden',borderTop:'1px solid rgba(76,201,240,0.09)'}}>
-      <div style={{position:'absolute',top:'30%',left:'50%',transform:'translateX(-50%)',
-        width:900,height:500,borderRadius:'50%',pointerEvents:'none',
-        background:'radial-gradient(circle,rgba(76,201,240,.10) 0%,transparent 65%)',filter:'blur(80px)'}}/>
-      <div style={{maxWidth:1200,margin:'0 auto',position:'relative'}}>
-        <Reveal style={{textAlign:'center',marginBottom:'0.8rem'}}>
-          <p style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.7rem',
-            color:T.accent,letterSpacing:'0.18em',textTransform:'uppercase'}}>// El sistema en acción</p>
-        </Reveal>
-        <Reveal delay={0.1} style={{textAlign:'center',marginBottom:'1rem'}}>
-          <h2 style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:800,
-            textTransform:'uppercase',lineHeight:0.93,fontSize:'clamp(2.4rem,4vw,3.5rem)'}}>
-            Así se ve MEDOVA{' '}
-            <span style={{background:T.grad,WebkitBackgroundClip:'text',
-              WebkitTextFillColor:'transparent',backgroundClip:'text'}}>por dentro</span>
-          </h2>
-        </Reveal>
-        <Reveal delay={0.15} style={{textAlign:'center',marginBottom:'2.2rem'}}>
-          <p style={{fontSize:'0.95rem',color:T.textSecondary,lineHeight:1.7,
-            fontFamily:"'DM Sans',sans-serif",maxWidth:560,margin:'0 auto'}}>
-            Capturas reales del sistema en operación. Sin maquetas ni simulaciones.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.2} style={{display:'flex',justifyContent:'center',marginBottom:'1.8rem'}}>
-          <div role="tablist" className="cap-tabs" style={{display:'inline-flex',flexWrap:'wrap',justifyContent:'center',gap:4,padding:4,
-            background:'rgba(242,247,252,0.03)',border:`1px solid ${T.accentBorder}`,borderRadius:99}}>
-            {CAPTURAS.map((cap,i)=>(
-              <button key={cap.id} role="tab" aria-selected={i===active} onClick={()=>setActive(i)} style={{
-                border:'none',cursor:'pointer',borderRadius:99,padding:'9px 20px',
-                fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:'0.85rem',
-                letterSpacing:'0.06em',textTransform:'uppercase',transition:'background .2s,color .2s',
-                background:i===active?T.grad:'transparent',
-                color:i===active?'#050608':T.textSecondary}}>{cap.label}</button>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.25}>
-          <div style={{background:'#0C0E14',borderRadius:16,border:'1px solid rgba(76,201,240,0.18)',
-            overflow:'hidden',boxShadow:'0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(76,201,240,0.08)'}}>
-            <div style={{background:'#080A0F',padding:'10px 16px',display:'flex',
-              alignItems:'center',gap:8,borderBottom:'1px solid rgba(76,201,240,0.10)'}}>
-              <div style={{display:'flex',gap:6}}>
-                {['#FF5F57','#FEBC2E','#28C840'].map((col,i)=>(
-                  <div key={i} style={{width:10,height:10,borderRadius:'50%',background:col}}/>
-                ))}
-              </div>
-              <div style={{flex:1,textAlign:'center',fontFamily:"'JetBrains Mono',monospace",
-                fontSize:'0.6rem',color:T.textMuted,letterSpacing:'0.1em'}}>
-                MEDOVA — {c.label}
-              </div>
-              <div style={{width:42}}/>
-            </div>
-            <button onClick={()=>setZoom(true)} aria-label={`Ampliar captura de ${c.label}`}
-              style={{display:'grid',width:'100%',border:'none',padding:0,background:'#F5F5F5',cursor:'zoom-in'}}>
-              {CAPTURAS.map((cap,i)=>(
-                <img key={cap.id} src={cap.src} alt={`Captura real de MEDOVA: módulo ${cap.label}`}
-                  width="1600" height="823" loading={i===0?'eager':'lazy'}
-                  style={{gridArea:'1 / 1',display:'block',width:'100%',height:'auto',
-                    opacity:i===active?1:0,transition:'opacity .45s ease'}}/>
-              ))}
-            </button>
-          </div>
-        </Reveal>
-
-        <div key={active} style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',
-          gap:'1.5rem',flexWrap:'wrap',marginTop:'1.4rem',animation:'fadeIn .35s ease'}}>
-          <p style={{fontSize:'0.9rem',color:T.textSecondary,lineHeight:1.7,
-            fontFamily:"'DM Sans',sans-serif",maxWidth:640}}>{c.desc}</p>
-          <p style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.62rem',color:T.textMuted,
-            letterSpacing:'0.12em',textTransform:'uppercase',whiteSpace:'nowrap'}}>
-            Clic en la imagen para ampliar
-          </p>
-        </div>
-      </div>
-
-      {zoom&&(
-        <div onClick={()=>setZoom(false)} role="dialog" aria-label={`Captura de ${c.label}`}
-          style={{position:'fixed',inset:0,zIndex:300,background:'rgba(6,7,10,0.92)',
-            backdropFilter:'blur(8px)',display:'flex',alignItems:'center',justifyContent:'center',
-            padding:'4vh 3vw',cursor:'zoom-out',animation:'fadeIn .25s ease'}}>
-          <img src={c.src} alt={`Captura real de MEDOVA: módulo ${c.label}`}
-            style={{maxWidth:'100%',maxHeight:'100%',borderRadius:10,
-              border:'1px solid rgba(76,201,240,0.25)',boxShadow:'0 32px 80px rgba(0,0,0,0.7)'}}/>
-          <button onClick={()=>setZoom(false)} aria-label="Cerrar" style={{position:'absolute',top:18,right:22,
-            background:'none',border:`1px solid ${T.accentBorder}`,borderRadius:99,width:38,height:38,
-            color:T.textPrimary,fontSize:'1.1rem',cursor:'pointer'}}>✕</button>
-        </div>
-      )}
     </section>
   )
 }
@@ -1114,7 +946,6 @@ function App(){
       <Hero/>
       <Problema/>
       <Funcionalidades/>
-      <EnAccion/>
       <ParaQuien/>
       <Planes/>
       <Demo/>
